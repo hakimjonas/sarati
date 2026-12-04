@@ -2,7 +2,7 @@ ThisBuild / organization := "net.ghoula"
 ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / versionScheme := Some("early-semver")
 
-// Java 25
+// Run and test JVM options
 ThisBuild / javaOptions ++= Seq("-XX:+UseZGC")
 
 // ===== Publishing Settings =====
