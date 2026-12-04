@@ -1,11 +1,8 @@
 ThisBuild / organization := "net.ghoula"
 ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / versionScheme := Some("early-semver")
-ThisBuild / semanticdbEnabled := true
-ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
 
 // Java 25
-ThisBuild / javacOptions ++= Seq("--release", "25")
 ThisBuild / javaOptions ++= Seq("-XX:+UseZGC")
 
 // ===== Publishing Settings =====
@@ -32,24 +29,17 @@ ThisBuild / scmInfo := Some(
   ScmInfo(uri("https://github.com/hakimjonas/sarati"), "scm:git@github.com:hakimjonas/sarati.git")
 )
 
-lazy val sharedScalacOptions = Seq(
-  "-deprecation",
-  "-feature",
-  "-unchecked",
-  "-Werror",
-  "-Wunused:all",
-  "-Wrecurse-with-default",
-  "-no-indent",
-  "-language:strictEquality",
-  "-Yexplicit-nulls",
-  "-Wsafe-init"
-)
-
 lazy val root = project
   .in(file("."))
   .settings(
     name := "sarati",
-    scalacOptions ++= sharedScalacOptions,
+    ghoulaScalacOptionsExtra := Seq(
+      "-unchecked",
+      "-Wrecurse-with-default",
+      "-language:strictEquality",
+      "-Yexplicit-nulls",
+      "-Wsafe-init"
+    ),
     libraryDependencies ++= Seq(
       "org.scalameta" %% "munit" % "1.3.6" % Test,
       "org.scalameta" %% "munit-scalacheck" % "1.3.1" % Test
@@ -101,4 +91,4 @@ lazy val benchmarks = (project in file("benchmarks"))
 
 // Command aliases
 addCommandAlias("prepare", "scalafmtAll; scalafmtSbt; scalafixAll; Test/compile")
-addCommandAlias("check", "scalafixAll --check; scalafmtCheckAll; scalafmtSbtCheck")
+addCommandAlias("check", "ghoulaCheckVersions; scalafixAll --check; scalafmtCheckAll; scalafmtSbtCheck")
