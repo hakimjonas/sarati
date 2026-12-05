@@ -13,7 +13,7 @@ lazy val ghoulaCredentials: Seq[Credentials] =
   }
 
 // Shared compiler options, scalafmt and scalafix configuration.
-addSbtPlugin("net.ghoula" % "sbt-ghoula" % "0.1.3")
+addSbtPlugin("net.ghoula" % "sbt-ghoula" % "0.1.4")
 addSbtPlugin("com.github.sbt" % "sbt-dynver" % "5.2.0")
 
 // Signing for Maven Central (`publishSigned`).
